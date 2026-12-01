@@ -58,4 +58,4 @@ No GitHub: Settings → Pages → Deploy from a branch → `main`, pasta `/ (roo
 
 ## Créditos
 
-Fotos do Supremo Tribunal Federal: Daderot (CC0), Ivano Gutz (CC BY-SA 3.0), Mariordo, Pedrobcamargo e Yuri Ikeda (CC BY-SA 4.0), via Wikimedia Commons. Ícones: Lucide (licença ISC). Fonte: Inter (SIL Open Font License). Código QR: qrcode-generator, de Kazuhiko Arase (licença MIT).
+Foto da capa: Gustavo Moreno/STF, sessão plenária do STF de 18/12/2025 (domínio público, Flickr do STF). Fotos das faixas: Daderot (CC0), Ivano Gutz (CC BY-SA 3.0), Mariordo, Pedrobcamargo e Yuri Ikeda (CC BY-SA 4.0), via Wikimedia Commons. Logotipo: Universidade Estadual da Paraíba. Ícones: Lucide (licença ISC). Fonte: Inter (SIL Open Font License). Código QR: qrcode-generator, de Kazuhiko Arase (licença MIT).
