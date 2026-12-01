@@ -1,5 +1,10 @@
-/* Aula: setas, espaço e Page Up/Down trocam de tela; F põe em tela cheia; Home e End vão ao começo e ao fim.
-   Nas leituras, o primeiro toque revela a resposta e o segundo troca de tela.
+/* Aula: setas, espaço e Page Up/Down avançam e voltam; F põe em tela cheia; Home e End vão ao começo e ao fim.
+   Cada toque para a frente mostra a etapa seguinte da tela (a resposta de uma leitura, o próximo critério do quadro)
+   e, quando não há mais etapa, troca de tela. Nas leituras, o documento entra sem grifo e o grifo é desenhado
+   junto com a resposta.
+   I abre o índice das telas (setas e Enter, ou clique); Z ou um clique na imagem amplia o documento da tela;
+   L liga e desliga o ponteiro de destaque, que segue o mouse.
+   Na última tela, quando a página está publicada, aparece um código QR com o endereço dela.
    T mostra ou esconde o relógio de ensaio, que começa a contar no primeiro T e traz a faixa de tempo prevista
    para a tela atual; Shift+T zera o relógio. Sem o T, nada aparece. */
 (function () {
@@ -19,8 +24,36 @@
     n.hidden = atual === 0;
     n.textContent = pad(atual) + " / " + pad(telas.length - 1);
     if (history.replaceState) history.replaceState(null, "", atual ? "#tela-" + atual : location.pathname + location.search);
+    contar(telas[atual]);   /* antes de medir: o contador reserva a largura do número final */
     caber(telas[atual]);
     relogio();
+    progresso();
+  }
+
+  /* linha fina no alto: quanto da aula já passou */
+  var prog = document.createElement("div"); prog.className = "a-prog"; prog.setAttribute("aria-hidden", "true");
+  prog.innerHTML = "<i></i>"; document.body.appendChild(prog);
+  function progresso() { prog.firstChild.style.width = (atual / (telas.length - 1) * 100) + "%"; }
+
+  /* números que contam até o valor final quando a tela entra (2.797 dias; os autos em 2026) */
+  var semMov = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function contar(t) {
+    Array.prototype.forEach.call(t.querySelectorAll("[data-conta]"), function (e) {
+      var fim = +e.dataset.conta, pre = e.dataset.pre || "", t0 = null, dur = 1200 + Math.min(700, fim / 4);
+      function fmt(v) { return pre + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+      cancelAnimationFrame(e._raf);
+      if (semMov) { e.textContent = fmt(fim); return; }
+      var txt = fmt(fim);
+      e.style.display = "inline-block";
+      e.style.minWidth = (txt.replace(/\./g, "").length + 0.45 * (txt.split(".").length - 1)) + "ch";
+      function passo(ts) {
+        if (t0 === null) t0 = ts;
+        var q = Math.min(1, (ts - t0) / dur), v = 1 - Math.pow(1 - q, 3);
+        e.textContent = fmt(fim * v);
+        if (q < 1) e._raf = requestAnimationFrame(passo);
+      }
+      e.textContent = fmt(0); e._raf = requestAnimationFrame(passo);
+    });
   }
 
   /* O conteúdo de cada tela cresce por igual até ocupar a altura disponível, sem passar dela e sem mudar nenhuma palavra.
@@ -108,11 +141,63 @@
   }
   function recuar() {
     fimTrans();
-    /* se há algo revelado nesta tela, o primeiro toque para trás o esconde */
-    var vis = telas[atual].querySelectorAll(".rv.on");
-    if (vis.length) { revelar(telas[atual], false); return; }
+    /* se há algo revelado nesta tela, cada toque para trás esconde a última etapa mostrada */
+    var vis = Array.prototype.slice.call(telas[atual].querySelectorAll(".rv.on"));
+    if (vis.length) {
+      var ult = 0;
+      vis.forEach(function (e) { ult = Math.max(ult, +(e.dataset.rv || 1)); });
+      vis.forEach(function (e) { if (+(e.dataset.rv || 1) === ult) e.classList.remove("on"); });
+      return;
+    }
     if (atual > 0) mostrar(atual - 1, true);
   }
+
+  /* ---------- índice das telas (I) ---------- */
+  var indice = document.createElement("div"); indice.className = "a-indice"; indice.hidden = true;
+  var lista = document.createElement("ol"); indice.appendChild(lista); document.body.appendChild(indice);
+  var botoes = telas.map(function (t, j) {
+    var li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.tabIndex = -1;
+    b.innerHTML = "<b></b><span></span>";
+    b.firstChild.textContent = j === 0 ? "Capa" : "Tela " + pad(j);
+    b.lastChild.textContent = t.getAttribute("aria-label") || "";
+    b.addEventListener("click", function () { abrirIndice(false); fimTrans(); mostrar(j, true); });
+    li.appendChild(b); lista.appendChild(li); return b;
+  });
+  var sel = 0;
+  function marcar(k) {
+    sel = Math.max(0, Math.min(telas.length - 1, k));
+    botoes.forEach(function (b, j) { b.classList.toggle("sel", j === sel); b.classList.toggle("cur", j === atual); });
+  }
+  function abrirIndice(abre) { indice.hidden = !abre; if (abre) { fecharLupa(); marcar(atual); } }
+  indice.addEventListener("click", function (e) { if (e.target === indice) abrirIndice(false); });
+
+  /* ---------- lupa do documento (Z ou clique na imagem) ---------- */
+  var lupa = document.createElement("div"); lupa.className = "a-lupa"; lupa.hidden = true; document.body.appendChild(lupa);
+  function fecharLupa() { lupa.hidden = true; lupa.innerHTML = ""; }
+  function abrirLupa(fig) {
+    var docs = telas[atual].querySelectorAll(".a-doc");
+    fig = fig || docs[docs.length - 1];
+    if (!fig) return;
+    var m = fig.querySelector(".a-doc-m"), im = m && m.querySelector("img");
+    if (!im) return;
+    var c = m.cloneNode(true), w = +im.getAttribute("width") || im.naturalWidth, h = +im.getAttribute("height") || im.naturalHeight;
+    var esc = Math.min(innerWidth * 0.94 / w, innerHeight * 0.9 / h);
+    c.style.width = Math.round(w * esc) + "px";
+    lupa.innerHTML = ""; lupa.appendChild(c);
+    lupa.classList.toggle("com-grifo", fig.classList.contains("on"));
+    lupa.hidden = false;
+  }
+  lupa.addEventListener("click", fecharLupa);
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest && e.target.closest(".cs-slide.ativo .a-doc-v");
+    if (v) abrirLupa(v.closest(".a-doc"));
+  });
+
+  /* ---------- ponteiro de destaque (L) ---------- */
+  var foco = document.createElement("div"); foco.className = "a-foco"; foco.hidden = true; foco.setAttribute("aria-hidden", "true");
+  document.body.appendChild(foco);
+  document.addEventListener("mousemove", function (e) { if (!foco.hidden) { foco.style.left = e.clientX + "px"; foco.style.top = e.clientY + "px"; } });
 
   var descer = document.getElementById("descer");
   if (descer) descer.addEventListener("click", function () { if (atual === 0) avancar(); else mostrar(1); });
@@ -120,6 +205,20 @@
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
+    if (!indice.hidden) {      /* com o índice aberto, as teclas navegam nele */
+      e.preventDefault();
+      if (k === "Escape" || k === "i" || k === "I") abrirIndice(false);
+      else if (k === "ArrowRight") marcar(sel + 1);
+      else if (k === "ArrowLeft") marcar(sel - 1);
+      else if (k === "ArrowDown") marcar(sel + 5);
+      else if (k === "ArrowUp") marcar(sel - 5);
+      else if (k === "Enter" || k === " ") { abrirIndice(false); fimTrans(); mostrar(sel, true); }
+      return;
+    }
+    if (!lupa.hidden) { e.preventDefault(); fecharLupa(); if (k === "z" || k === "Z" || k === "Escape") return; }
+    if (k === "i" || k === "I") { e.preventDefault(); abrirIndice(true); return; }
+    if (k === "z" || k === "Z") { e.preventDefault(); abrirLupa(); return; }
+    if (k === "l" || k === "L") { e.preventDefault(); foco.hidden = !foco.hidden; return; }
     if (k === "f" || k === "F") { tela(); return; }
     if (k === "t" || k === "T") { e.preventDefault(); if (e.shiftKey) t0 = Date.now(); else { rel.hidden = !rel.hidden; if (t0 === null) t0 = Date.now(); } relogio(); return; }
     if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "Enter") { e.preventDefault(); avancar(); }
@@ -157,6 +256,23 @@
     rel.classList.toggle("folga", t0 !== null && dec < ini - 15);
   }
   setInterval(relogio, 1000);
+
+  /* ---------- QR da própria página, na última tela ----------
+     Só aparece quando a aula está publicada (http ou https): o código leva ao endereço em que a página está aberta.
+     Aberta do arquivo, sem internet, a última tela fica só com as referências. */
+  (function () {
+    var cx = document.querySelector("[data-qr]");
+    if (!cx || typeof qrcode !== "function" || !/^https?:$/.test(location.protocol)) return;
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /\.(local|localhost|test)$/.test(location.hostname)) return;
+    var url = location.origin + location.pathname.replace(/index\.html$/, "");
+    try {
+      var q = qrcode(0, "M"); q.addData(url); q.make();
+      /* o cartão é branco: bastam dois módulos de margem em volta do código */
+      cx.querySelector(".a-qr-img").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+      cx.querySelector(".a-qr-url").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      cx.hidden = false; cx.parentNode.classList.add("com-qr");
+    } catch (err) { /* sem QR, a tela fica como está */ }
+  })();
 
   function doHash() { var m = /^#tela-(\d+)$/.exec(location.hash); return m ? +m[1] : 0; }
   window.addEventListener("hashchange", function () { var h = doHash(); if (h !== atual) mostrar(h); });

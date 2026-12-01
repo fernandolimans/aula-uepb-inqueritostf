@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha comparada: o crime ocorrido no tribunal</title>
+<meta name="description" content="Modelo da ficha da atividade: como o regimento de um tribunal trata o crime ocorrido em suas dependências, em comparação com o art. 43 do Regimento Interno do STF.">
+<meta name="robots" content="noindex">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-display: swap; src: url("assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+:root { --s200: #e2e8f0; --s300: #cbd5e1; --s500: #64748b; --s600: #475569; --s700: #334155; --s900: #0f172a; --ambar: #b45309; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef2f7; color: var(--s900); font: 15px/1.5 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.folha { max-width: 860px; margin: 28px auto; padding: 34px 38px 30px; background: #fff; border-radius: 14px; box-shadow: 0 10px 30px rgb(15 23 42 / .08); }
+.olho { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar); }
+h1 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+.sub { margin: 4px 0 0; color: var(--s600); }
+.dados { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px 18px; margin: 20px 0 6px; }
+.dados label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--s500); }
+.dados input { width: 100%; margin-top: 2px; padding: 5px 2px 4px; border: 0; border-bottom: 1.5px solid var(--s300); background: transparent; font: inherit; color: inherit; }
+.dados input:focus, .cx:focus { outline: 2px solid #f59e0b; outline-offset: 2px; }
+h2 { margin: 22px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--s700); }
+ol.passos { margin: 0; padding-left: 20px; color: var(--s700); }
+ol.passos li { margin: 0 0 4px; }
+table { width: 100%; margin-top: 4px; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid var(--s300); padding: 9px 11px; vertical-align: top; text-align: left; }
+thead th { background: #0f172a; color: #fff; font-size: 12.5px; font-weight: 600; }
+thead th:first-child { width: 27%; }
+tbody th { background: #f8fafc; font-weight: 700; }
+tbody th small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; color: var(--s600); }
+tbody th b { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: #0f172a; color: #fcd34d; font-size: 11.5px; }
+.cx { min-height: 84px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.cx:empty::before { content: attr(data-dica); color: #94a3b8; }
+.pe { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-top: 16px; font-size: 13px; color: var(--s600); }
+.acoes { display: flex; gap: 8px; }
+button, .acoes a { padding: 8px 14px; border: 1px solid var(--s300); border-radius: 10px; background: #fff; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--s900); text-decoration: none; cursor: pointer; }
+button.pri { border-color: #0f172a; background: #0f172a; color: #fff; }
+@media (max-width: 640px) {
+  .folha { margin: 0; padding: 22px 16px; border-radius: 0; }
+  .dados { grid-template-columns: 1fr; }
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: 100%; }
+  tbody th { border-bottom: 0; }
+  td { border-top: 0; }
+  td::before { content: attr(data-col); display: block; margin-bottom: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--s500); }
+  tr + tr { margin-top: 10px; }
+}
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; font-size: 12px; }
+  .folha { max-width: none; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  h1 { font-size: 21px; }
+  h2 { margin-top: 14px; }
+  .dados { margin-top: 12px; }
+  th, td { padding: 7px 9px; }
+  tbody th small { font-size: 10.5px; }
+  .acoes { display: none; }
+  .dados input:focus, .cx:focus { outline: none; }
+  .cx { min-height: 92px; font-size: 12px; }
+  .pe { margin-top: 10px; font-size: 11px; }
+  .cx:empty::before { content: ""; }
+  thead th, tbody th b { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="folha">
+  <p class="olho">Atividade para a aula seguinte</p>
+  <h1>Ficha comparada: o crime ocorrido no tribunal</h1>
+  <p class="sub">Aula “Inquérito instaurado de ofício pelo Supremo Tribunal Federal”</p>
+
+  <div class="dados">
+    <div><label for="nome">Nome</label><input id="nome" type="text" autocomplete="off"></div>
+    <div><label for="turma">Turma</label><input id="turma" type="text" autocomplete="off"></div>
+    <div><label for="data">Data</label><input id="data" type="text" autocomplete="off"></div>
+  </div>
+
+  <h2>Como fazer</h2>
+  <ol class="passos">
+    <li>Escolha um regimento interno: o do Tribunal de Justiça da Paraíba ou o do Tribunal Regional Federal da 5ª Região.</li>
+    <li>Localize a regra sobre crime ocorrido nas dependências do tribunal. No Regimento do STF, ela está no capítulo “Da Polícia do Tribunal”; procure o capítulo correspondente.</li>
+    <li>Preencha os cinco campos para os dois regimentos, sempre com o número do artigo.</li>
+    <li>Se o regimento escolhido não tratar do assunto, registre a ausência: ela também entra na comparação.</li>
+  </ol>
+
+  <h2>Os cinco campos</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Campo</th><th scope="col">Regimento Interno do STF, art. 43</th><th scope="col">Regimento escolhido (indique o tribunal)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><b>1</b>Hipótese prevista<small>Que fato autoriza a apuração pelo próprio tribunal, e onde ele precisa ocorrer?</small></th>
+        <td data-col="Regimento do STF, art. 43"><div class="cx" contenteditable="true" data-k="a1" data-dica="Escreva aqui"></div></td>
+        <td data-col="Regimento escolhido"><div class="cx" contenteditable="true" data-k="b1" data-dica="Escreva aqui"></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><b>2</b>Quem instaura<small>O presidente, outro órgão, ou a regra manda requisitar o inquérito à autoridade competente?</small></th>
+        <td data-col="Regimento do STF, art. 43"><div class="cx" contenteditable="true" data-k="a2" data-dica="Escreva aqui"></div></td>
+        <td data-col="Regimento escolhido"><div class="cx" contenteditable="true" data-k="b2" data-dica="Escreva aqui"></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><b>3</b>Quem conduz<small>Há designação pelo presidente ou distribuição por sorteio?</small></th>
+        <td data-col="Regimento do STF, art. 43"><div class="cx" contenteditable="true" data-k="a3" data-dica="Escreva aqui"></div></td>
+        <td data-col="Regimento escolhido"><div class="cx" contenteditable="true" data-k="b3" data-dica="Escreva aqui"></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><b>4</b>Papel do Ministério Público<small>O regimento prevê a participação do Ministério Público? Em que momento?</small></th>
+        <td data-col="Regimento do STF, art. 43"><div class="cx" contenteditable="true" data-k="a4" data-dica="Escreva aqui"></div></td>
+        <td data-col="Regimento escolhido"><div class="cx" contenteditable="true" data-k="b4" data-dica="Escreva aqui"></div></td>
+      </tr>
+      <tr>
+        <th scope="row"><b>5</b>Destino da apuração<small>Para onde vão os autos quando a apuração termina?</small></th>
+        <td data-col="Regimento do STF, art. 43"><div class="cx" contenteditable="true" data-k="a5" data-dica="Escreva aqui"></div></td>
+        <td data-col="Regimento escolhido"><div class="cx" contenteditable="true" data-k="b5" data-dica="Escreva aqui"></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pe">
+    <span>Entrega na aula seguinte. A ficha pode ser preenchida aqui e impressa, ou impressa em branco.</span>
+    <span class="acoes"><a href="./">Voltar à aula</a><button class="pri" type="button" id="imprimir">Imprimir ou salvar em PDF</button></span>
+  </div>
+</main>
+<script>
+/* O que a pessoa digita fica guardado só neste navegador, para não se perder se a página for fechada.
+   Se o navegador não permitir, a ficha funciona do mesmo jeito, sem guardar. */
+(function () {
+  "use strict";
+  var CHAVE = "ficha-art43";
+  var campos = Array.prototype.slice.call(document.querySelectorAll("[data-k], .dados input"));
+  function id(e) { return e.dataset.k || e.id; }
+  function val(e) { return e.tagName === "INPUT" ? e.value : e.innerText.replace(/\n$/, ""); }
+  function por(e, v) { if (e.tagName === "INPUT") e.value = v; else e.innerText = v; }
+  try {
+    var g = JSON.parse(localStorage.getItem(CHAVE) || "{}");
+    campos.forEach(function (e) { if (typeof g[id(e)] === "string") por(e, g[id(e)]); });
+  } catch (err) { /* sem armazenamento */ }
+  function guardar() {
+    try {
+      var o = {}; campos.forEach(function (e) { o[id(e)] = val(e); });
+      localStorage.setItem(CHAVE, JSON.stringify(o));
+    } catch (err) { /* sem armazenamento */ }
+  }
+  campos.forEach(function (e) { e.addEventListener("input", guardar); });
+  /* colar sempre como texto simples */
+  document.addEventListener("paste", function (ev) {
+    var alvo = ev.target.closest && ev.target.closest(".cx");
+    if (!alvo) return;
+    ev.preventDefault();
+    var t = (ev.clipboardData || window.clipboardData).getData("text");
+    var s = window.getSelection();
+    if (!s.rangeCount) return;
+    s.deleteFromDocument(); s.getRangeAt(0).insertNode(document.createTextNode(t)); s.collapseToEnd();
+    guardar();
+  });
+  document.getElementById("imprimir").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>

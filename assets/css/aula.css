@@ -1,6 +1,6 @@
 /* Aula · Inquérito instaurado de ofício pelo STF.
    Mesmo desenho da apresentação da qualificação: uma tela por vez, aberta por uma faixa escura,
-   com cartões brancos e um só âmbar. Aqui entram as leituras de documentos e as três lentes. */
+   com cartões brancos e um só âmbar. Aqui entram as leituras de documentos e os três critérios de valoração. */
 @font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
@@ -10,7 +10,7 @@
   --s50: #f8fafc; --s100: #f1f5f9; --s200: #e2e8f0; --s300: #cbd5e1; --s400: #94a3b8;
   --s500: #64748b; --s600: #475569; --s700: #334155; --s800: #1e293b; --s900: #0f172a; --s950: #020617;
   --ambar-50: #fffbeb; --ambar-100: #fef3c7; --ambar-200: #fde68a; --ambar-600: #d97706; --ambar-700: #b45309;
-  /* as três lentes */
+  /* os três critérios: princípio acusatório (l1), juiz natural (l2) e critério territorial (l3) */
   --l1: #c2410c; --l1-f: #ffedd5; --l1-b: #fdba74; --l1-m: #fed7aa;
   --l2: #1d4ed8; --l2-f: #dbeafe; --l2-b: #93c5fd; --l2-m: #bfdbfe;
   --l3: #047857; --l3-f: #d1fae5; --l3-b: #6ee7b7; --l3-m: #a7f3d0;
@@ -148,7 +148,7 @@ ul, ol { padding: 0; list-style: none; }
 /* número da tela */
 .cs-n { position: fixed; right: 22px; bottom: 12px; z-index: 5; border: 0; background: none; padding: 4px 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; color: var(--s400); cursor: default; }
 
-/* marcas no texto e etiquetas das lentes */
+/* marcas no texto e etiquetas dos critérios */
 mark { border-radius: 4px; padding: 0 3px; color: inherit; background: var(--ambar-200); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m3 { background: var(--l3-m); }
 .a-lente { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
@@ -224,7 +224,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-norma strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--s950); }
 .a-norma span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.38; color: var(--s700); text-wrap: pretty; }
 
-/* ---------- as três lentes ---------- */
+/* ---------- os três critérios ---------- */
 .a-lentes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .a-lc { display: flex; flex-direction: column; gap: 8px; border-radius: 18px; background: #fff; box-shadow: var(--sombra-lg); padding: 14px 16px 14px; border-top: 6px solid var(--c); }
 .a-lc.l1 { --c: var(--l1); --f: var(--l1-f); } .a-lc.l2 { --c: var(--l2); --f: var(--l2-f); } .a-lc.l3 { --c: var(--l3); --f: var(--l3-f); }
@@ -246,7 +246,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-lista li > .ic { margin-top: 3px; color: var(--ambar-700); }
 .a-leg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 
-/* ---------- quadro das lentes ---------- */
+/* ---------- quadro dos critérios ---------- */
 .a-quadro { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 0; padding: 0; overflow: hidden; }
 .a-quadro > * { padding: 10px 14px 11px; border-top: 1px solid var(--s200); border-left: 1px solid var(--s200); }
 .a-q-c { border-top: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; background: var(--s50); padding-top: 8px; padding-bottom: 8px; }
@@ -335,7 +335,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-caso > p:not(.cs-rot) { font-size: 15.5px; line-height: 1.42; color: var(--s800); text-wrap: pretty; }
 .a-caso > p:not(.cs-rot) b { color: var(--s950); }
 .a-args { display: grid; gap: 7px; }
-.a-args li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: center; border-radius: 12px; background: var(--s50); box-shadow: inset 0 0 0 1px var(--s200); padding: 6px 12px 6px 8px; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--s900); }
+.a-args li { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 10px; align-items: center; border-radius: 12px; background: var(--s50); box-shadow: inset 0 0 0 1px var(--s200); padding: 6px 12px 6px 8px; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--s900); }
 .a-args .a-lente { justify-self: start; }
 .a-perg { display: flex; flex-direction: column; gap: 9px; }
 .a-perg-t { font-size: 24px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: #fff; }
@@ -418,4 +418,173 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 }
 @media (prefers-reduced-motion: reduce) {
   .capa-fotos .frente, .capa-descer { animation: none; }
+}
+
+/* ====================================================================
+   Acréscimos de 1/12: documento que se grifa na resposta, etapas, assinaturas,
+   contador, linha de progresso, índice (I), lupa (Z) e ponteiro (L).
+   ==================================================================== */
+
+/* ---------- o documento entra limpo; o grifo é desenhado no toque que revela a resposta ---------- */
+.a-doc-v { position: relative; overflow: hidden; border-radius: 6px; cursor: zoom-in; }
+.a-doc-m { position: relative; display: block; }
+.a-pagina .a-doc-v { display: flex; justify-content: center; overflow: visible; }
+.a-pagina .a-doc-m { display: inline-block; }
+.hl { position: absolute; border-radius: 5px; background: #ffe98c; mix-blend-mode: multiply; pointer-events: none;
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--k, 0) * 170ms + 150ms); }
+.hl.m1 { background: #ffd5a5; } .hl.m2 { background: #c4ddff; } .hl.m3 { background: #b8f0d4; }
+.js .rv.rv-doc { opacity: 1; visibility: visible; transform: none; transition: none; }
+.rv-doc.on .hl { transform: none; }
+html:not(.js) .hl { transform: none; }
+
+/* ---------- quem pratica cada ato: monograma, nome e cargo naquela data ---------- */
+.a-asses { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.a-ass { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #fff; box-shadow: var(--sombra-sm); padding: 4px 15px 4px 4px; }
+.a-ass > b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--s950); font-size: 11.5px; font-weight: 800; letter-spacing: .02em; color: #fcd34d; }
+.a-ass > span { font-size: 13.5px; font-weight: 700; line-height: 1.15; color: var(--s950); }
+.a-ass small { display: block; font-size: 11.5px; font-weight: 500; color: var(--s600); }
+.a-mono { display: inline-grid; place-items: center; min-width: 24px; height: 17px; margin-right: 6px; border-radius: 999px; background: var(--s950); padding: 0 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .03em; color: #fcd34d; vertical-align: 1.5px; }
+.a-mono + .a-mono { margin-left: -3px; }
+
+.a-chips { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: auto; }
+.a-func .a-chips .a-chip { margin-top: 0; }
+
+/* ---------- quatro condições: a que resolve o segundo momento ---------- */
+.a-cd { position: relative; }
+.a-cd-m { position: absolute; top: 13px; right: 13px; border-radius: 999px; background: var(--s950); padding: 2px 10px; font-size: 11px; font-weight: 800; font-style: normal; letter-spacing: .04em; color: #fcd34d; }
+
+/* ---------- sede: três movimentos, a operação, o espelho e o 8 de janeiro ---------- */
+.a-mov ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.a-mov li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 2px; align-items: start; align-content: start; }
+.a-mov li > span { grid-row: 1 / span 2; display: grid; place-items: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: var(--l3); font-size: 13px; font-weight: 800; color: #fff; }
+.a-mov li > b { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--s950); }
+.a-mov li > p { grid-column: 2; font-size: 14.5px; line-height: 1.38; color: var(--s800); text-wrap: pretty; }
+.a-oper { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 16px 11px; }
+.a-oper > .ic { width: 22px; height: 22px; color: var(--ambar-700); }
+.a-oper p { font-size: 15.5px; line-height: 1.4; color: var(--s900); text-wrap: pretty; }
+.a-oper p b { color: var(--s950); }
+.a-oito { display: flex; flex-direction: column; gap: 6px; }
+.a-oito-t { font-size: 20px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--s950); }
+.a-oito p:not(.cs-rot):not(.a-oito-t) { font-size: 14.5px; line-height: 1.4; color: var(--s800); text-wrap: pretty; }
+.a-oito p b { color: var(--s950); }
+
+/* ---------- 2.797 dias: a barra de 30 dias cresce até o tamanho do inquérito ---------- */
+.a-barra { background: var(--s200); }
+.a-barra u { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px; background: var(--s950); text-decoration: none; }
+.js .cs-slide.ativo .a-barra u { animation: a-cresce 1.7s .55s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes a-cresce { from { width: 1.07%; } to { width: 100%; } }
+
+/* ---------- linha de progresso da aula ---------- */
+.a-prog { position: fixed; left: 0; top: 0; right: 0; z-index: 6; height: 3px; pointer-events: none; }
+.a-prog i { display: block; width: 0; height: 100%; background: var(--ambar-600); transition: width .45s ease; }
+
+/* ---------- índice das telas (tecla I) ---------- */
+.a-indice { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgb(15 23 42 / .86); padding: 3vh 3vw; }
+.a-indice[hidden] { display: none; }
+.a-indice ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: min(1240px, 100%); }
+.a-indice button { display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; min-height: 72px; border: 0; border-radius: 12px; background: #fff; padding: 8px 11px 9px; text-align: left; font: inherit; cursor: pointer; }
+.a-indice button b { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--ambar-700); font-variant-numeric: tabular-nums; }
+.a-indice button span { font-size: 13px; font-weight: 700; line-height: 1.25; color: var(--s950); }
+.a-indice button.cur { background: var(--ambar-100); }
+.a-indice button.sel { outline: 3px solid #fbbf24; outline-offset: 1px; }
+
+/* ---------- lupa do documento (tecla Z ou clique na imagem) ---------- */
+.a-lupa { position: fixed; inset: 0; z-index: 25; display: grid; place-items: center; background: rgb(15 23 42 / .9); cursor: zoom-out; }
+.a-lupa[hidden] { display: none; }
+.a-lupa .a-doc-m { display: block; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 10px #fff; }
+.a-lupa img { display: block; width: 100%; height: auto; }
+.a-lupa .hl { transition: none; }
+.a-lupa.com-grifo .hl { transform: none; }
+
+/* ---------- definição de garantia orgânica, acima dos três critérios ---------- */
+.a-def { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; padding: 11px 16px 12px; font-size: 14.5px; line-height: 1.4; color: var(--s700); text-wrap: pretty; }
+.a-def .ic { width: 18px; height: 18px; margin-top: 2px; color: var(--ambar-700); }
+.a-def b { color: var(--s950); }
+.a-def small { font-size: 12px; font-weight: 600; color: var(--s500); }
+
+/* ---------- o funil do poder (marco teórico, 2 de 2): cada degrau é um trapézio mais estreito que o anterior ---------- */
+.a-funil { display: grid; gap: 5px; }
+.a-fn { width: calc(100% - var(--k) * 12%); margin: 0 auto; padding: 10px calc(6% + 6px) 11px; background: var(--f); color: var(--s900);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--i)) 100%, var(--i) 100%); }
+.a-fn.k0 { --k: 0; --i: 6%; --f: var(--s200); }
+.a-fn.k1 { --k: 1; --i: 6.82%; --f: var(--s300); }
+.a-fn.k2 { --k: 2; --i: 7.9%; --f: var(--ambar-200); }
+.a-fn.k3 { --k: 3; --i: 0%; --f: var(--s950); padding: 11px 22px 13px; border-radius: 0 0 16px 16px; color: #fff; }
+.a-fn-c { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; }
+.a-fn-e { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ambar-700); }
+.a-fn-c b { font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--s950); }
+.a-fn-a { font-size: 12.5px; font-weight: 600; color: var(--s600); }
+.a-fn-d { margin-left: auto; border-radius: 999px; background: #fff; padding: 2px 11px 3px; font-size: 12.5px; font-weight: 800; color: var(--s950); white-space: nowrap; }
+.a-fn-x { margin-top: 3px; font-size: 14.5px; line-height: 1.38; text-wrap: pretty; }
+.a-fn-x small { font-size: 12px; font-weight: 600; color: var(--s600); }
+.a-fn.k3 .a-fn-e, .a-fn.k3 .a-fn-c b { color: #fcd34d; }
+.a-fn.k3 .a-fn-d { background: #fcd34d; }
+.a-fn.k3 .a-fn-x { color: #e2e8f0; }
+.a-fn-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 5px; font-size: 13.5px; font-weight: 600; color: #cbd5e1; }
+.a-fn-ms { display: inline-flex; gap: 2px; white-space: nowrap; }
+
+/* a marca de quem assina: presidente e relator (poder de um só) em pílula escura; Plenário (decisão coletiva) em pílula clara */
+.a-qs { display: inline-block; margin-right: 4px; border-radius: 999px; background: var(--s950); padding: 1px 9px 2px; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: .02em; line-height: 1.35; color: #fcd34d; white-space: nowrap; }
+.a-qs.pl { background: #fff; box-shadow: inset 0 0 0 1.5px var(--s900); color: var(--s900); }
+.a-fn.k3 .a-qs { margin-left: 2px; background: #fcd34d; color: var(--s950); }
+.a-fn.k3 .a-qs.pl { background: transparent; box-shadow: inset 0 0 0 1.5px #fff; color: #fff; }
+.a-q-d .a-qs { align-self: flex-start; margin-top: 5px; }
+.a-q-d.a-q-fut .a-qs { display: none; }
+.a-inst { display: flex; align-items: baseline; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--s700); }
+.a-inst .a-qs { flex: none; }
+
+/* síntese: três cartões curtos (em aberto, pelas garantias, pelo funil) */
+.a-fecho { display: flex; flex-direction: column; gap: 3px; }
+.a-fecho-o { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ambar-700); }
+.a-fecho strong { font-size: 16px; font-weight: 800; line-height: 1.25; color: var(--s950); }
+.a-fecho span { font-size: 14.5px; line-height: 1.38; color: var(--s700); text-wrap: pretty; }
+
+/* ---------- última tela: referências e, com a página publicada, o QR do endereço dela ---------- */
+.a-fim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.a-fim.com-qr { grid-template-columns: minmax(0, 1fr) 214px; }
+.a-qr { display: flex; flex-direction: column; gap: 7px; padding: 13px 13px 12px; }
+.a-qr[hidden] { display: none; }
+.a-qr .cs-rot { margin: 0; }
+.a-qr-img { overflow: hidden; margin: 0 -5px; background: #fff; }
+.a-qr-img svg { display: block; width: 100%; height: auto; }
+.a-qr-url { font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--s900); overflow-wrap: anywhere; }
+.a-qr-t { font-size: 11px; line-height: 1.4; color: var(--s600); }
+.cs-refs a, .a-lk { color: inherit; text-decoration: underline; text-decoration-color: var(--ambar-600); text-decoration-thickness: 1.5px; text-underline-offset: 2.5px; }
+.cs-refs a strong { color: var(--s900); }
+
+/* ---------- ponteiro de destaque (tecla L) ---------- */
+.a-foco { position: fixed; left: 0; top: 0; z-index: 40; width: 96px; height: 96px; margin: -48px 0 0 -48px; border: 3px solid #f59e0b; border-radius: 50%; background: rgb(251 191 36 / .18); pointer-events: none; }
+.a-foco[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  /* no celular, a aula vira página corrida: todas as telas, uma embaixo da outra, com as respostas e os grifos à mostra */
+  .cs-slide, .cs-capa.ativo, .cs-slide:not(.cs-capa), .cs-slide:not(.cs-capa).ativo { display: flex; }
+  .cs-slide:not(.cs-capa) { min-height: 0; justify-content: flex-start; padding: 22px 0 24px; }
+  .cs-slide:not(.cs-capa) + .cs-slide:not(.cs-capa) { border-top: 1px solid var(--s300); }
+  .cs-slide:not(.cs-capa) > * { animation: none !important; }
+  .cs-n, .a-prog, .capa-descer, .topo-acoes, .a-qr, .cs-trans { display: none !important; }
+  .pill { align-items: flex-start; border-radius: 14px; }
+  .a-fn, .a-fn.k3 { width: 100%; padding: 12px 14px; clip-path: none; border-radius: 12px; }
+  /* no quadro empilhado, cada célula leva o nome do seu critério */
+  .a-quadro > .a-q-x::before { display: block; margin-bottom: 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .a-quadro > .a-q-x:nth-child(4n+2)::before { content: "Princípio acusatório"; color: var(--l1); }
+  .a-quadro > .a-q-x:nth-child(4n+3)::before { content: "Juiz natural"; color: var(--l2); }
+  .a-quadro > .a-q-x:nth-child(4n)::before { content: "Lugar ou efeito"; color: var(--l3); }
+  .a-quadro > .a-q-vago { display: none; }
+  .a-fim.com-qr { grid-template-columns: minmax(0, 1fr); }
+  .a-qr { max-width: 240px; }
+  .a-mov ol { grid-template-columns: minmax(0, 1fr); }
+  .a-indice ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hl { transform: none; }
+}
+@media print {
+  .a-prog, .a-indice, .a-lupa, .a-foco { display: none !important; }
+  .hl { transform: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .a-barra u { animation: none !important; }
+  .a-ass > b, .a-mono, .a-cd-m, .a-fn, .a-fn-d, .a-qs { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hl { transition: none; }
+  .js .cs-slide.ativo .a-barra u { animation: none; }
 }

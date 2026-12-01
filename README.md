@@ -5,23 +5,57 @@ Prova didática do processo seletivo para professor substituto da UEPB (Centro d
 
 A página é a apresentação: abra `index.html`. Ela funciona sem internet.
 
-## Teclas
-
-| Tecla | O que faz |
-| --- | --- |
-| → , espaço, Enter ou Page Down | Avança. Nas leituras, o primeiro toque revela a resposta e o segundo troca de tela. |
-| ← , Backspace ou Page Up | Volta. |
-| Home / End | Vai à capa / à última tela. |
-| F | Tela cheia. |
-| T | Mostra ou esconde o relógio de ensaio. Shift+T zera o relógio. |
-
 ## Como a aula está organizada
 
 - Uma pergunta em três partes: um tribunal pode investigar os ataques que sofre, em que condições e até quando.
 - Oito leituras de documentos: a Portaria GP nº 69/2019 e sete trechos da decisão de arquivamento de 9/11/2026.
-- Três lentes: princípio acusatório e juiz natural, de Luigi Ferrajoli, e a pergunta sobre lugar ou efeito na “sede do Tribunal”.
-- Uma questão-problema no fim.
+- Três critérios de valoração: duas garantias orgânicas de Luigi Ferrajoli (princípio acusatório e juiz natural) e o critério territorial (lugar ou efeito na “sede do Tribunal”).
+- Um funil do poder, em três degraus: juristocracia (Hirschl), supremocracia (Vilhena Vieira) e ministrocracia (Arguelhes e Ribeiro). Em cada documento, a aula marca quem assina: o presidente, o relator ou o Plenário.
+- Uma questão-problema no fim e uma atividade para a aula seguinte, com modelo em `ficha.html`.
+
+## O que a página faz
+
+- **Leitura sem grifo.** Nas oito leituras, a imagem do documento entra limpa, com uma pergunta. O toque seguinte marca os trechos na própria imagem e mostra a resposta.
+- **Montagem em etapas.** O funil do poder, os quadros dos três critérios e a tela sobre a sede se completam a cada toque. Voltar desfaz a última etapa.
+- **Lupa, índice e ponteiro.** Um clique no documento (ou a tecla Z) amplia a imagem; I abre o índice das 26 telas; L liga um ponteiro que segue o mouse.
+- **Leitura no celular.** Em tela estreita, a aula vira página corrida, com todas as respostas à mostra.
+- **Endereço na última tela.** Publicada, a página mostra nas referências um código QR com o próprio endereço.
+
+## Teclas
+
+| Tecla | O que faz |
+| --- | --- |
+| → , espaço, Enter ou Page Down | Avança: mostra a etapa seguinte da tela e, quando não há mais etapa, troca de tela. |
+| ← , Backspace ou Page Up | Volta: esconde a última etapa mostrada e, depois, vai à tela anterior. |
+| Home / End | Vai à capa / à última tela. |
+| I | Abre o índice das telas (setas e Enter, ou clique). |
+| Z | Amplia o documento da tela. Qualquer tecla fecha. |
+| L | Liga e desliga o ponteiro de destaque. |
+| F | Tela cheia. |
+| T | Mostra ou esconde o relógio de ensaio. Shift+T zera o relógio. |
+
+## Documentos das leituras
+
+Os destaques nas imagens são do professor. As páginas são as do documento original.
+
+| Leitura | Documento | Página |
+| --- | --- | --- |
+| 1 | STF, Portaria GP nº 69, de 14 de março de 2019 | página única |
+| 2 | STF, Inq 4.781, decisão de 9/11/2026 (despacho do relator de 19/3/2019, transcrito) | 1-2 |
+| 3 | STF, Inq 4.781, decisão de 9/11/2026 (resumo da ADPF 572) | 14-15 |
+| 4 | STF, Inq 4.781, decisão de 9/11/2026 | 15-16 |
+| 5 | STF, Inq 4.781, decisão de 9/11/2026 | 19 |
+| 6 | STF, Inq 4.781, decisão de 9/11/2026 | 24 |
+| 7 | STF, Inq 4.781, decisão de 9/11/2026 | 27 |
+| 8 | STF, Inq 4.781, decisão de 9/11/2026 | 28 |
+
+- Decisão de arquivamento do Inquérito 4.781, de 9/11/2026: <https://noticias.stf.jus.br/wp-content/uploads/2026/11/Decisao.pdf>
+- ADPF 572, voto do relator: <https://www.stf.jus.br/arquivo/cms/bibliotecaConsultaProdutoBibliotecaPastaFachin/anexo/ADPF572final.pdf>
+
+## Publicação
+
+No GitHub: Settings → Pages → Deploy from a branch → `main`, pasta `/ (root)`. O arquivo `.nojekyll` faz o site ser servido como está.
 
 ## Créditos
 
-Fotos do Supremo Tribunal Federal: Daderot (CC0), Ivano Gutz (CC BY-SA 3.0), Mariordo, Pedrobcamargo e Yuri Ikeda (CC BY-SA 4.0), via Wikimedia Commons. Ícones: Lucide (licença ISC). Fonte: Inter (SIL Open Font License).
+Fotos do Supremo Tribunal Federal: Daderot (CC0), Ivano Gutz (CC BY-SA 3.0), Mariordo, Pedrobcamargo e Yuri Ikeda (CC BY-SA 4.0), via Wikimedia Commons. Ícones: Lucide (licença ISC). Fonte: Inter (SIL Open Font License). Código QR: qrcode-generator, de Kazuhiko Arase (licença MIT).
