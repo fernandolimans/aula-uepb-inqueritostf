@@ -92,16 +92,16 @@ ul, ol { padding: 0; list-style: none; }
 .cs-slide:not(.cs-capa).ativo { display: flex; }
 .cs-slide:not(.cs-capa) {
   flex-direction: column; justify-content: center; gap: 12px;
-  width: min(calc(100vw - 56px), max(1260px, 66vw)); height: 100vh; height: 100svh; margin: 0 auto; padding: 22px 0 34px;
+  width: calc(100vw - 64px); height: 100vh; height: 100svh; margin: 0 auto; padding: 22px 0 34px;
 }
 .cs-slide.ativo:not(.cs-capa) > * { animation: subir .45s ease both; }
 .cs-slide.ativo:not(.cs-capa) > :nth-child(2) { animation-delay: .07s; }
 .cs-slide.ativo:not(.cs-capa) > :nth-child(3) { animation-delay: .14s; }
 .cs-slide.ativo:not(.cs-capa) > :nth-child(4) { animation-delay: .21s; }
 .cs-slide.ativo:not(.cs-capa) > :nth-child(5) { animation-delay: .28s; }
-/* O conteúdo cresce por igual até ocupar a altura (fator calculado em aula.js). A largura de desenho não passa de 1010px,
-   para que a tela tenha a mesma composição em qualquer monitor: num notebook, fica só menor. */
-.cs-slide:not(.cs-capa) > * { zoom: var(--z, 1); flex-shrink: 0; width: 100%; max-width: 1010px; align-self: center; }
+/* A tela ocupa a largura e a altura da janela: aula.js escolhe, para cada tela, a largura de desenho (--w) e o fator de
+   ampliação (--z) que preenchem as duas medidas sem mudar nenhuma palavra. Sem script, vale a largura de 1010px. */
+.cs-slide:not(.cs-capa) > * { zoom: var(--z, 1); flex-shrink: 0; width: 100%; max-width: var(--w, 1010px); align-self: center; }
 .cs-slide.sem-subir > * { animation: none !important; }
 
 /* faixa escura de abertura */
@@ -111,7 +111,7 @@ ul, ol { padding: 0; list-style: none; }
 .cs-hero-ic { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgb(251 191 36 / .12); box-shadow: inset 0 0 0 1px rgb(252 211 77 / .35); color: #fcd34d; }
 .cs-hero-ic .ic { width: 23px; height: 23px; }
 .cs-hero-o { margin-bottom: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #fcd34d; }
-.cs-hero-f { max-width: 720px; font-size: 25px; font-weight: 700; line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
+.cs-hero-f { max-width: 1000px; font-size: 25px; font-weight: 700; line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
 .cs-hero-foto::after { display: none; }
 .cs-hero-bg { position: absolute; top: 0; right: 0; height: 100%; width: auto; z-index: 0; pointer-events: none;
   background-position: center; background-size: cover; background-repeat: no-repeat; opacity: .8; filter: saturate(.9) brightness(.75) contrast(1.05);
@@ -162,13 +162,13 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 
 /* ---------- leituras ---------- */
 .a-lt { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
-.a-lt.retrato { grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); }
+/* imagem mais alta que larga: a coluna do documento não precisa de tanta largura */
+.a-lt.retrato { grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); }
 .a-doc { display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 12px 14px 9px; }
 .a-doc img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .a-pagina img { width: auto !important; max-width: 100%; max-height: 372px; margin: 0 auto; box-shadow: 0 0 0 1px var(--s200); }
 .a-lado > .a-doc { flex: 1; }
 /* leitura 1: o texto da portaria em tamanho de leitura; a foto do original fica ao lado e dá lugar à resposta */
-.cs-slide.t-l1 > * { max-width: 1190px; }
 .a-lt.a-l1 { grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr); }
 .a-fac { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px 9px; background: var(--s100); }
 .a-fac-folha { flex: 1; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--s200), 0 10px 24px -14px rgb(15 23 42 / .35); padding: 12px 46px 6px; font-size: 18.5px; line-height: 1.46; color: #0b1220; }

@@ -56,40 +56,56 @@
     });
   }
 
-  /* O conteúdo de cada tela cresce por igual até ocupar a altura disponível, sem passar dela e sem mudar nenhuma palavra.
-     A capa e as telas estreitas (celular) não mudam. */
-  function caber(t) {
+  /* Cada tela ocupa a janela inteira. Para isso há duas medidas por tela: a largura de desenho (--w) e a ampliação (--z).
+     Quanto maior a ampliação, mais estreito o desenho. Procura-se a maior ampliação com que a tela cabe na altura
+     ocupando a largura toda; se a imagem de um documento não deixa, experimenta-se uma faixa um pouco mais estreita
+     e fica-se com a melhor combinação de tamanho e largura. Nenhuma palavra muda.
+     A capa e as telas estreitas (celular) não passam por aqui. */
+  function caber(t, refazer) {
     if (!t || t.classList.contains("cs-capa")) return;
-    t.style.setProperty("--z", "1");
+    var chave = innerWidth + "x" + innerHeight;
+    if (!refazer && t._cabe && t._cabe.chave === chave) {       /* mesma janela: vale a conta já feita para esta tela */
+      t.style.setProperty("--z", t._cabe.z); t.style.setProperty("--w", t._cabe.w); return;
+    }
+    t.style.setProperty("--z", "1"); t.style.removeProperty("--w"); t._cabe = null;
     if (innerWidth <= 900) return;
     var filhos = Array.prototype.slice.call(t.children), cs = getComputedStyle(t);
     var disp = t.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var larg = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var gap = parseFloat(cs.rowGap) || 0;
     function alt() { var a = gap * (filhos.length - 1); filhos.forEach(function (c) { a += c.getBoundingClientRect().height; }); return a; }
-    if (alt() > disp * 0.97) {
-      var a0 = 0.7, b0 = 1;
-      for (var j = 0; j < 8; j++) {
-        var q = (a0 + b0) / 2; t.style.setProperty("--z", String(q));
-        if (alt() <= disp * 0.97) a0 = q; else b0 = q;
+    function cabe(z, f) {
+      t.style.setProperty("--z", String(z)); t.style.setProperty("--w", (larg * f / z).toFixed(1) + "px");
+      return alt() <= disp * 0.95;
+    }
+    function guarda() { t._cabe = { chave: chave, z: t.style.getPropertyValue("--z"), w: t.style.getPropertyValue("--w") }; }
+    var zmax = Math.min(1.75 * Math.max(1, innerHeight / 1080), larg / 760), zmin = 0.55;
+    var fracoes = [1, 0.94, 0.88, 0.82], melhor = null;
+    for (var n = 0; n < fracoes.length; n++) {
+      var f = fracoes[n], z = 0;
+      if (melhor && zmax * f * f <= melhor.nota) break;          /* faixas mais estreitas já não superam a melhor */
+      if (cabe(zmax, f)) z = zmax;
+      else if (cabe(zmin, f)) {
+        var lo = zmin, hi = zmax;
+        for (var i = 0; i < 7; i++) { var m = (lo + hi) / 2; if (cabe(m, f)) lo = m; else hi = m; }
+        z = lo;
       }
-      t.style.setProperty("--z", String(a0));
-      return;
+      if (z && (!melhor || z * f * f > melhor.nota * 1.001)) melhor = { z: z, f: f, nota: z * f * f };
     }
-    if (alt() >= disp * 0.94) return;
-    var lo = 1, hi = 1.75 * Math.max(1, innerHeight / 1080);   /* em monitores maiores que 1080p, cresce na mesma proporção */
-    for (var i = 0; i < 9; i++) {
-      var m = (lo + hi) / 2; t.style.setProperty("--z", String(m));
-      if (alt() <= disp * 0.94) lo = m; else hi = m;
-    }
-    t.style.setProperty("--z", String(lo));
+    if (melhor) { cabe(melhor.z, melhor.f); guarda(); return; }
+    /* nem na menor ampliação a faixa cabe: volta ao desenho de 1010px, ajustado só pela altura */
+    t.style.setProperty("--w", "1010px");
+    var a0 = 0.4, b0 = zmax;
+    for (var j = 0; j < 8; j++) { var q = (a0 + b0) / 2; t.style.setProperty("--z", String(q)); if (alt() <= disp * 0.95) a0 = q; else b0 = q; }
+    t.style.setProperty("--z", String(a0)); guarda();
   }
   var tRes = null;
   window.addEventListener("resize", function () { clearTimeout(tRes); tRes = setTimeout(function () { caber(telas[atual]); }, 120); });
   /* as imagens das leituras mudam a altura da tela quando terminam de carregar */
   Array.prototype.forEach.call(document.querySelectorAll(".cs-slide img"), function (im) {
-    if (!im.complete) im.addEventListener("load", function () { caber(telas[atual]); });
+    if (!im.complete) im.addEventListener("load", function () { caber(telas[atual], true); });
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { caber(telas[atual]); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { telas.forEach(function (x) { x._cabe = null; }); caber(telas[atual], true); });
 
   /* Ao entrar em cada parte da aula, uma lâmina escura com a pergunta daquela parte entra pela direita por cima da tela
      atual e, logo depois, a tela seguinte entra pela direita por cima da lâmina. Tudo acontece sozinho, sem segundo toque.
