@@ -167,6 +167,36 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-doc img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .a-pagina img { width: auto !important; max-width: 100%; max-height: 372px; margin: 0 auto; box-shadow: 0 0 0 1px var(--s200); }
 .a-lado > .a-doc { flex: 1; }
+/* leitura 1: o texto da portaria em tamanho de leitura; a foto do original fica ao lado e dá lugar à resposta */
+.cs-slide.t-l1 > * { max-width: 1190px; }
+.a-lt.a-l1 { grid-template-columns: minmax(0, 2.85fr) minmax(0, 1fr); }
+.a-fac { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px 9px; background: var(--s100); }
+.a-fac-folha { flex: 1; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px var(--s200), 0 10px 24px -14px rgb(15 23 42 / .35); padding: 12px 46px 6px; font-size: 18.5px; line-height: 1.46; color: #0b1220; }
+.a-fac-cab { display: block; width: 190px; height: auto; margin: 0 auto 4px; }
+.a-fac-t { margin-bottom: 11px; text-align: center; font-size: 16px; font-weight: 700; letter-spacing: .01em; }
+.a-fac-folha p { text-wrap: pretty; }
+.a-fac-folha p + p { margin-top: 10px; }
+.a-fac-folha p.a-fac-t + p { margin-top: 0; }
+.a-fac-ass { display: block; width: 168px; height: auto; margin: 2px auto 0; transform: translateX(-12px); }
+.a-fac figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; font-size: 11px; color: var(--s500); }
+.a-fac figcaption b { font-weight: 700; color: var(--s700); }
+.a-fac mark { margin: 0 -3px; padding: 1px 3px; background-color: transparent; background-image: linear-gradient(var(--c, var(--ambar-200)), var(--c, var(--ambar-200))); background-repeat: no-repeat; background-size: 100% 100%; }
+.a-fac mark.m1 { --c: var(--l1-m); } .a-fac mark.m2 { --c: var(--l2-m); } .a-fac mark.m3 { --c: var(--l3-m); }
+.a-pilha { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.a-l1 .a-pagina img { max-height: 430px; }
+.a-l1 .a-resp4 { padding: 15px 17px 16px; }
+.a-l1 .a-resp4 .cs-rot { margin-bottom: 10px; line-height: 1.35; }
+.a-l1 .a-resp4 ul { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.a-l1 .a-resp4 li { font-size: 15px; line-height: 1.38; }
+.a-l1 .a-resp4 mark { font-size: 15.5px; }
+@media screen and (min-width: 901px) {
+  .js .a-fac mark { background-size: 0% 100%; transition: background-size .55s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--k, 0) * 170ms + 150ms); }
+  .js .a-fac.on mark { background-size: 100% 100%; }
+  .js .a-pilha { display: grid; }
+  .js .a-pilha > * { grid-area: 1 / 1; }
+  .js .a-pilha .a-pagina { transition: opacity .3s ease, visibility 0s .3s; }
+  .js .a-pilha:has(.a-resp4.on) .a-pagina { opacity: 0; visibility: hidden; }
+}
 .a-resp4 { padding-bottom: 14px; }
 .a-resp4 .cs-rot { font-size: 12.5px; color: var(--s950); }
 .a-resp4 ul { display: grid; grid-template-columns: 1fr 1.25fr .95fr 1.1fr; gap: 16px; }
@@ -395,7 +425,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
   .cs-slide:not(.cs-capa) > * { zoom: 1; max-width: none; }
   .cs-hero { grid-template-columns: minmax(0, 1fr); padding: 18px 20px; }
   .cs-hero-bg { opacity: .3; }
-  .a-resp4 ul, .a-lt, .a-lt.retrato, .a-tres, .a-func, .a-duas, .a-lentes, .a-art, .a-cond, .a-sede, .a-perc, .a-juiz, .cs-tl, .a-num { grid-template-columns: minmax(0, 1fr); }
+  .a-resp4 ul, .a-lt, .a-lt.retrato, .a-lt.a-l1, .a-tres, .a-func, .a-duas, .a-lentes, .a-art, .a-cond, .a-sede, .a-perc, .a-juiz, .cs-tl, .a-num { grid-template-columns: minmax(0, 1fr); }
   .a-func > div + div { border-left: 0; border-top: 1px solid var(--s200); }
   .a-num-x { border-left: 0; padding-left: 0; }
   .cs-tl::before { display: none; }
@@ -404,6 +434,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
   .a-pe { flex-direction: column; align-items: flex-start; }
   .cs-refs, .cs-cred ul { column-count: 1; }
   .capa-conteudo { flex-direction: column; align-items: stretch; padding: 0 20px 72px; }
+  .a-fac-folha { padding: 12px 18px 6px; font-size: 16px; }
   .capa-topo { padding: 20px 20px 0; }
   .capa-logo { height: 62px; padding: 9px 14px 10px; }
   .capa-fotos .frente { height: 44%; }
@@ -589,6 +620,6 @@ html:not(.js) .hl { transform: none; }
   .a-ass > b, .a-mono, .a-cd-m, .a-fn, .a-fn-d, .a-qs { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hl { transition: none; }
+  .hl, .a-fac mark { transition: none !important; }
   .js .cs-slide.ativo .a-barra u { animation: none; }
 }
