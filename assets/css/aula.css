@@ -748,5 +748,7 @@ html:not(.js) .hl { transform: none; }
 .a-l1 .a-resp4 li { font-size: 17px; }
 .a-l1 .a-resp4 mark { font-size: 18px; }
 
-/* tela 3 sem as linhas de fato: as perguntas dos três momentos logo abaixo da data */
-.t-pergunta .a-mom-p { margin-top: 0; }
+/* tela 3: os documentos de cada parte, no lugar das datas */
+.a-mom-docs { display: grid; gap: 6px; }
+.a-mom-docs li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; font-size: 15px; font-weight: 600; line-height: 1.34; color: var(--s700); text-wrap: pretty; }
+.a-mom-docs .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--ambar-700); }
