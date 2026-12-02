@@ -748,6 +748,19 @@ html:not(.js) .hl { transform: none; }
 .a-l1 .a-resp4 li { font-size: 17px; }
 .a-l1 .a-resp4 mark { font-size: 18px; }
 
+/* tela 15: as três leituras da decisão de 2026 lado a lado */
+.a-l3x-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.a-l3x { display: flex; flex-direction: column; gap: 10px; padding: 15px 18px 16px; }
+.a-l3x-o { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ambar-700); }
+.a-l3x-o span { font-size: 12px; letter-spacing: .02em; text-transform: none; color: var(--s500); }
+.a-l3x-q { font-size: 18.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: var(--s950); text-wrap: balance; }
+.a-l3x-t { border-left: 3px solid var(--s200); padding-left: 12px; font-family: "Book Antiqua", Palatino, "Palatino Linotype", Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.5; color: var(--s800); text-wrap: pretty; }
+.a-l3x-t mark { padding: 0 2px; }
+.a-l3x-r { margin-top: auto; border-top: 1px solid var(--s200); padding-top: 10px; font-size: 15px; line-height: 1.42; color: var(--s800); text-wrap: pretty; }
+.a-l3x-r b { color: var(--s950); }
+.a-l3x-r .a-lente { margin: 0 2px; }
+@media (max-width: 900px) { .a-l3x-g { grid-template-columns: minmax(0, 1fr); } }
+
 /* rodapé: a nota para aprofundar a leitura fica sob a fonte */
 .a-pe-esq { display: grid; gap: 4px; min-width: 0; }
 .cs-ler span { color: var(--s600); }
