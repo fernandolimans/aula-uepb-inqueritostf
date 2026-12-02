@@ -748,6 +748,10 @@ html:not(.js) .hl { transform: none; }
 .a-l1 .a-resp4 li { font-size: 17px; }
 .a-l1 .a-resp4 mark { font-size: 18px; }
 
+/* tela 7: o art. 43 ao lado do despacho, numa tela só */
+.a-cit-n { margin-top: auto; border-top: 1px dashed var(--s200); padding-top: 9px; font-size: 13px; line-height: 1.42; color: var(--s700); text-wrap: pretty; }
+.a-cit-n b { color: var(--s950); }
+
 /* tela 15: as três leituras da decisão de 2026 lado a lado */
 .a-l3x-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .a-l3x { display: flex; flex-direction: column; gap: 10px; padding: 15px 18px 16px; }
