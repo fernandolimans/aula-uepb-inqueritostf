@@ -748,6 +748,11 @@ html:not(.js) .hl { transform: none; }
 .a-l1 .a-resp4 li { font-size: 17px; }
 .a-l1 .a-resp4 mark { font-size: 18px; }
 
+/* rodapé: a nota para aprofundar a leitura fica sob a fonte */
+.a-pe-esq { display: grid; gap: 4px; min-width: 0; }
+.cs-ler span { color: var(--s600); }
+.cs-ler span b { font-size: inherit; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--s700); }
+
 /* tela 3: os documentos de cada parte, no lugar das datas */
 .a-mom-docs { display: grid; gap: 6px; }
 .a-mom-docs li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; font-size: 15px; font-weight: 600; line-height: 1.34; color: var(--s700); text-wrap: pretty; }
