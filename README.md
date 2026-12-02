@@ -7,6 +7,7 @@ A página é a apresentação: abra `index.html`. Ela funciona sem internet.
 
 ## Como a aula está organizada
 
+- Vinte telas, com a capa, e depois as referências.
 - Uma pergunta em três partes: um tribunal pode investigar os ataques que sofre, em que condições e até quando.
 - Oito leituras de documentos: a Portaria GP nº 69/2019 e sete trechos da decisão de arquivamento de 9/11/2026.
 - Três critérios de valoração: duas garantias orgânicas de Luigi Ferrajoli (princípio acusatório e juiz natural) e o critério territorial (lugar ou efeito na “sede do Tribunal”).
@@ -17,9 +18,10 @@ A página é a apresentação: abra `index.html`. Ela funciona sem internet.
 
 - **Leitura sem grifo.** Nas oito leituras, a imagem do documento entra limpa, com uma pergunta. O toque seguinte marca os trechos na própria imagem e mostra a resposta.
 - **Montagem em etapas.** O funil do poder, os quadros dos três critérios e a tela sobre a sede se completam a cada toque. Voltar desfaz a última etapa.
-- **Lupa, índice e ponteiro.** Um clique no documento (ou a tecla Z) amplia a imagem; I abre o índice das 26 telas; L liga um ponteiro que segue o mouse.
-- **Leitura no celular.** Em tela estreita, a aula vira página corrida, com todas as respostas à mostra.
-- **Endereço na última tela.** Publicada, a página mostra nas referências um código QR com o próprio endereço.
+- **Telas com mais de um tempo.** Em quatro telas (3, 7, 10 e 15), um toque traz o tempo seguinte para o lugar do anterior, e o que já foi visto continua na tela, em tamanho menor: o número e a pergunta da aula; o art. 43 e o despacho do relator; a ADPF 572 e as quatro condições; as três leituras da decisão de arquivamento.
+- **Lupa, índice e ponteiro.** Um clique no documento (ou a tecla Z) amplia a imagem; I abre o índice das 20 telas e das referências; L liga um ponteiro que segue o mouse.
+- **Leitura no celular e no tablet.** Em tela de toque, a aula vira página corrida, com todas as respostas à mostra e a letra um pouco maior. Um botão abre o índice das telas, e um toque no documento amplia a imagem. No tablet deitado, a página é desenhada na largura de leitura e ampliada até a borda.
+- **Endereço na capa e na última tela.** Publicada, a página mostra na capa e nas referências um código QR com o próprio endereço.
 
 ## Teclas
 
@@ -32,7 +34,7 @@ A página é a apresentação: abra `index.html`. Ela funciona sem internet.
 | Z | Amplia o documento da tela. Qualquer tecla fecha. |
 | L | Liga e desliga o ponteiro de destaque. |
 | F | Tela cheia. |
-| T | Mostra ou esconde o relógio de ensaio. Shift+T zera o relógio. |
+| T | Mostra ou esconde o relógio de ensaio, com a faixa de tempo da tela e, nas telas com mais de um tempo, o instante de cada troca. Shift+T zera o relógio. |
 
 ## Documentos das leituras
 

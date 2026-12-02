@@ -68,6 +68,12 @@ ul, ol { padding: 0; list-style: none; }
 .capa-inst { margin-bottom: 12px; font-size: 14px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--s200); text-shadow: 0 1px 14px rgb(2 6 23 / .7); }
 .capa-conteudo { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 32px 72px; display: flex; gap: 32px; align-items: flex-end; justify-content: space-between; }
 .capa-texto { max-width: 1120px; animation: subir .7s .45s ease both; }
+/* QR da página na capa: só aparece com a aula publicada; no celular não faz sentido (a pessoa já está na página) */
+.capa-qr { flex: 0 0 auto; display: flex; flex-direction: column; gap: 7px; width: 236px; padding: 12px 12px 11px; border-radius: 16px; background: #fff; color: var(--s900); box-shadow: 0 14px 34px rgb(2 6 23 / .45); animation: subir .7s .6s ease both; }
+.capa-qr[hidden] { display: none; }
+.capa-qr-r { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ambar-700); }
+.capa-qr .a-qr-img { margin: 0; }
+.capa-qr .a-qr-url { font-size: 11px; }
 .capa h1 { font-size: clamp(30px, 3.5vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
 .vidro { background: rgb(15 23 42 / .55); border: 1px solid rgb(255 255 255 / .12); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .capa-descer { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(255 255 255 / .18); border-radius: 999px; background: rgb(255 255 255 / .08); color: #fff; cursor: pointer; animation: quica 2.4s 1.6s ease-in-out infinite; }
@@ -76,6 +82,7 @@ ul, ol { padding: 0; list-style: none; }
 @media (min-width: 1700px) {
   .capa-conteudo, .capa-topo { max-width: 1520px; }
   .capa-logo { height: 88px; padding: 13px 21px 14px; }
+  .capa-qr { width: 264px; }
   .capa-inst { font-size: 15px; }
   .capa h1 { font-size: 62px; }
   .topo-sub { font-size: 21px; max-width: 1000px; }
@@ -337,7 +344,8 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-esp-n b { color: var(--s950); }
 
 /* ---------- percurso ---------- */
-.a-perc { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px; }
+.a-perc { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 12px; }
+.a-perc > .cs-card:last-child { display: flex; flex-direction: column; }
 .a-ev { display: grid; gap: 0; }
 .a-ev li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--s200); }
 .a-ev li:first-child { border-top: 0; padding-top: 0; }
@@ -345,11 +353,13 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-ev b { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ambar-700); }
 .a-ev p { font-size: 14.5px; line-height: 1.36; color: var(--s800); text-wrap: pretty; }
 .a-ev .cs-tl-mom { margin-left: 6px; }
-.a-autos { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.a-autos { flex: 1; display: grid; grid-template-columns: 1fr; gap: 9px; }
 .a-autos > div { border-radius: 12px; background: var(--s50); box-shadow: inset 0 0 0 1px var(--s200); padding: 8px 12px 9px; }
 .a-autos b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; color: var(--s950); font-variant-numeric: tabular-nums; }
 .a-autos span { display: block; margin-top: 3px; font-size: 13.5px; line-height: 1.3; color: var(--s700); }
-.a-autos > .a-dest { background: var(--s950); box-shadow: 0 0 0 2px #fcd34d; }
+.a-autos > .a-dest { display: flex; flex-direction: column; justify-content: center; padding: 14px 18px 16px; background: var(--s950); box-shadow: 0 0 0 2px #fcd34d; }
+.a-autos > .a-dest b { font-size: 60px; }
+.a-autos > .a-dest span { margin-top: 6px; font-size: 16px; }
 .a-autos > .a-dest b { color: #fcd34d; } .a-autos > .a-dest span { color: #fff; font-weight: 600; }
 
 /* ---------- efeitos ---------- */
@@ -368,7 +378,8 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .a-args li { display: grid; grid-template-columns: 122px minmax(0, 1fr); gap: 10px; align-items: center; border-radius: 12px; background: var(--s50); box-shadow: inset 0 0 0 1px var(--s200); padding: 6px 12px 6px 8px; font-size: 14.5px; font-weight: 600; line-height: 1.3; color: var(--s900); }
 .a-args .a-lente { justify-self: start; }
 .a-perg { display: flex; flex-direction: column; gap: 9px; }
-.a-perg-t { font-size: 24px; font-weight: 800; line-height: 1.12; letter-spacing: -.02em; color: #fff; }
+.a-perg-t { margin-top: auto; font-size: 29px; font-weight: 800; line-height: 1.14; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.a-perg-b { margin-bottom: auto; font-size: 16px; line-height: 1.4; color: #cbd5e1; }
 .a-perg ol { display: grid; gap: 8px; }
 .a-perg ol li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.36; color: #e2e8f0; }
 .a-perg ol li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fcd34d; font-size: 12px; font-weight: 800; color: var(--s950); }
@@ -381,6 +392,7 @@ mark.m1 { background: var(--l1-m); } mark.m2 { background: var(--l2-m); } mark.m
 .cs-refs { column-count: 2; column-gap: 30px; padding: 14px 20px 8px; font-size: 12.5px; line-height: 1.4; color: var(--s700); }
 .cs-refs h3 { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ambar-700); break-after: avoid; }
 .cs-refs p + h3 { margin-top: 10px; }
+@media screen and (min-width: 901px) { .cs-refs h3.a-col { break-before: column; margin-top: 0; } }
 .cs-refs p { break-inside: avoid; margin: 0 0 5px; }
 .cs-refs strong { color: var(--s900); }
 .cs-cred { padding: 0 6px; font-size: 11px; line-height: 1.4; color: var(--s500); }
@@ -623,3 +635,107 @@ html:not(.js) .hl { transform: none; }
   .hl, .a-fac mark { transition: none !important; }
   .js .cs-slide.ativo .a-barra u { animation: none; }
 }
+
+/* ====================================================================
+   Acréscimos de 2/12: telas com mais de um tempo. A aula tem 20 telas (capa incluída) e, depois, as referências.
+   Em quatro delas, o toque seguinte traz a faixa e o corpo do tempo seguinte para o lugar dos anteriores;
+   o que já foi visto continua na tela, em tamanho menor (.a-rastro).
+   No celular e na impressão, os tempos aparecem um embaixo do outro e os rastros somem.
+   ==================================================================== */
+.a-tempos, .a-troca, .a-emp { display: flex; flex-direction: column; gap: 12px; }
+.a-emp.a-meio { justify-content: center; }
+@media screen and (min-width: 901px) {
+  .js .a-tempos { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
+  .js .a-tempos > .a-h { grid-area: 1 / 1; }
+  .js .a-tempos > .a-b { grid-area: 2 / 1; }
+  .js .a-troca { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .js .a-troca > * { grid-area: 1 / 1; }
+  /* o documento de um tempo que ainda não entrou, ou que já saiu, acompanha o seu bloco */
+  .js .a-tempos .rv.rv-doc, .js .a-troca .rv.rv-doc { visibility: inherit; }
+  .js .a-tempos > .rv.on, .js .a-troca > .rv.on { transition-delay: .1s; }
+  /* o primeiro tempo, quando tem folga na altura da tela, aparece maior (2.797 dias) */
+  .js .a-amplia { zoom: 1.25; }
+  /* sai o que tem, depois de si, um irmão já mostrado */
+  .js .a-tempos > .a-h:has(~ .a-h.rv.on), .js .a-tempos > .a-b:has(~ .a-b.rv.on), .js .a-troca > :has(~ .rv.on) {
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s .28s; }
+}
+
+/* 2.797 dias, depois que a pergunta entra: uma linha */
+.a-num-r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 9px 18px 10px; }
+.a-num-r p { font-size: 14.5px; line-height: 1.3; color: var(--s700); }
+.a-num-r p b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--s950); }
+.a-num-r p:last-child b { font-size: inherit; }
+.a-num-r .a-barra { height: 10px; }
+
+/* art. 43 ao lado do despacho do relator: três colunas */
+.a-l7 { display: grid; grid-template-columns: minmax(0, .68fr) minmax(0, 1fr) minmax(0, .6fr); gap: 12px; align-items: stretch; }
+.a-l7 > .a-cit blockquote { font-size: 15.5px; line-height: 1.45; }
+.a-l7 > .a-cit blockquote + blockquote { font-size: 13.5px; }
+
+/* as quatro condições no lugar do documento: duas por linha, número e nome na mesma linha */
+.a-cond4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.a-cond4 .a-cd { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; align-items: center; align-content: start; }
+.a-cond4 .a-cd > p { grid-column: 1 / -1; }
+.a-l10-v > .cs-ponte { display: flex; flex-direction: column; justify-content: center; }
+
+/* o que já foi lido na decisão de arquivamento, uma linha por leitura */
+.a-feito { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; border: 1px solid var(--s200); border-radius: 12px; background: #fff;
+  padding: 6px 12px 7px; font-size: 13.5px; line-height: 1.35; color: var(--s700); box-shadow: var(--sombra-sm); text-wrap: pretty; }
+.a-feito .ic { width: 15px; height: 15px; margin-top: 2px; color: var(--ambar-700); }
+.a-feito b { color: var(--s950); }
+
+.a-menu, .a-indice .a-indice-x { display: none; }   /* só aparecem na página corrida (celular e tablet) */
+.a-indice button b:empty { display: none; }
+/* imagem ampliada no celular: maior que a tela, rola com o dedo */
+.a-lupa.rolar:not([hidden]) { display: block; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 46px 12px 18px; }
+.a-lupa.rolar .a-doc-m { margin: 0 auto; }
+.a-lupa.rolar::before { content: "Arraste para ler · toque para fechar"; position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 10px 12px; background: rgb(2 6 23 / .94); font-size: 13px; font-weight: 600; text-align: center; color: #fff; }
+
+@media (max-width: 900px) {
+  .a-rastro { display: none !important; }
+  /* rodapé: as três partes da pergunta quebram de linha em vez de sair da tela */
+  .a-trilho { flex: 0 1 auto; flex-wrap: wrap; }
+  .a-doc figcaption span::after { content: " · Toque na imagem para ampliar."; }
+  .a-num-g b { font-size: clamp(72px, 25vw, 116px); }
+  /* capa: o QR continua nela, no alto, à direita do logotipo */
+  .capa-qr { position: absolute; top: 20px; right: 20px; width: 112px; gap: 4px; padding: 7px 7px 6px; border-radius: 12px; animation: none; }
+  .capa-qr-r { font-size: 8.5px; letter-spacing: .06em; text-align: center; }
+  .capa-qr .a-qr-url { display: none; }
+  /* botão fixo que abre o índice das telas; o índice rola e tem botão de fechar */
+  .a-menu { position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px;
+    background: var(--s950); padding: 14px 17px 14px 14px; font: inherit; font-size: 14px; font-weight: 700; line-height: 1; color: #fff; box-shadow: 0 8px 22px rgb(2 6 23 / .4); cursor: pointer; }
+  .a-menu .ic { width: 17px; height: 17px; color: #fcd34d; }
+  /* some enquanto a página desce, para não cobrir o texto, e volta quando ela sobe */
+  .a-menu { transition: transform .25s ease, opacity .25s ease; }
+  .a-menu.some { transform: translateY(90px); opacity: 0; pointer-events: none; }
+  .a-indice { place-items: start stretch; align-content: start; overflow: auto; overscroll-behavior: contain; background: rgb(15 23 42 / .97); padding: 12px 12px 28px; }
+  .a-indice .a-indice-x { display: block; position: sticky; top: 0; z-index: 1; justify-self: end; width: auto; height: auto; min-height: 0; margin-bottom: 10px; border: 0; border-radius: 999px; background: #fcd34d;
+    padding: 12px 20px; font: inherit; font-size: 14px; font-weight: 800; line-height: 1; color: var(--s950); box-shadow: 0 4px 14px rgb(2 6 23 / .45); cursor: pointer; }
+  .a-indice li button { min-height: 58px; }
+  .a-indice li button span { font-size: 14px; }
+  .a-l7, .a-cond4 { grid-template-columns: minmax(0, 1fr); }
+  /* ADPF 572: na página corrida, cada tarefa fica junto do que ela pede para ler */
+  .a-l10 .a-l10-e, .a-l10 .a-lado, .a-l10 .a-l10-v { display: contents; }
+  .a-l10 .a-l10-e > .a-doc { order: 1; }
+  .a-l10 .a-l10-v > :nth-child(1) { order: 2; }
+  .a-l10 .a-lado > .a-resp { order: 3; }
+  .a-l10 .a-l10-v > :nth-child(2) { order: 4; }
+  .a-l10 .a-l10-e > .a-emp { order: 5; }
+  .a-l10 .a-l10-v > :nth-child(3) { order: 6; }
+}
+@media print {
+  .a-rastro, .a-menu { display: none !important; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .capa-qr { top: 24px; right: 24px; width: 150px; padding: 9px 9px 8px; }
+  .capa-qr-r { font-size: 10px; }
+  .topo-pessoas { grid-template-columns: repeat(3, auto); justify-content: start; }
+}
+/* tela deitada e baixa: o texto da capa sobe sobre a foto, e o véu escuro sobe junto */
+@media (max-width: 900px) and (orientation: landscape) {
+  .capa-conteudo { padding-right: 196px; }   /* o texto não passa por baixo do QR */
+  .capa-veu { background: linear-gradient(0deg, rgba(2, 6, 23, .98) 0%, rgba(2, 6, 23, .96) 66%, rgba(2, 6, 23, .84) 74%, rgba(2, 6, 23, .3) 88%, rgba(2, 6, 23, .08) 100%); }
+}
+/* leitura no celular e no tablet: a letra um pouco maior, na mesma largura */
+@media screen and (min-width: 350px) and (max-width: 600px) { .cs-slide:not(.cs-capa) > * { zoom: 1.08; } }
+@media screen and (min-width: 601px) and (max-width: 900px) { .cs-slide:not(.cs-capa) > * { zoom: 1.14; } }

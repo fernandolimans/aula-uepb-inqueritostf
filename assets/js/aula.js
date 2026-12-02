@@ -1,7 +1,8 @@
 /* Aula: setas, espaço e Page Up/Down avançam e voltam; F põe em tela cheia; Home e End vão ao começo e ao fim.
    Cada toque para a frente mostra a etapa seguinte da tela (a resposta de uma leitura, o próximo critério do quadro)
    e, quando não há mais etapa, troca de tela. Nas leituras, o documento entra sem grifo e o grifo é desenhado
-   junto com a resposta.
+   junto com a resposta. Em quatro telas, uma etapa traz o tempo seguinte para o lugar do anterior (ver aula.css).
+   São 20 telas, com a capa, e depois as referências. As telas não mostram número; o endereço #tela-N leva à tela N.
    I abre o índice das telas (setas e Enter, ou clique); Z ou um clique na imagem amplia o documento da tela;
    L liga e desliga o ponteiro de destaque, que segue o mouse.
    Na última tela, quando a página está publicada, aparece um código QR com o endereço dela.
@@ -13,6 +14,10 @@
   var n = document.getElementById("cs-n");
   var atual = 0;
   var pad = function (k) { return (k < 10 ? "0" : "") + k; };
+  /* a tela de referências (classe cs-extra) vem depois das 20 telas da aula */
+  function extra(k) { return telas[k].classList.contains("cs-extra"); }
+  /* em tela estreita (celular; tablet, pela largura de desenho fixada em index.html) a aula é página corrida: tudo à mostra */
+  function corrida() { return innerWidth <= 900; }
 
   function revelar(t, tudo) {
     Array.prototype.forEach.call(t.querySelectorAll(".rv"), function (e) { e.classList.toggle("on", !!tudo); });
@@ -21,9 +26,8 @@
     atual = Math.max(0, Math.min(telas.length - 1, k));
     telas.forEach(function (t, j) { t.classList.toggle("ativo", j === atual); if (j !== atual) t.classList.remove("sem-subir"); });
     revelar(telas[atual], deTras);
-    n.hidden = atual === 0;
-    n.textContent = pad(atual) + " / " + pad(telas.length - 1);
-    if (history.replaceState) history.replaceState(null, "", atual ? "#tela-" + atual : location.pathname + location.search);
+    n.hidden = true;   /* as telas não mostram número */
+    if (history.replaceState) history.replaceState(null, "", atual ? "#tela-" + (atual + 1) : location.pathname + location.search);
     contar(telas[atual]);   /* antes de medir: o contador reserva a largura do número final */
     caber(telas[atual]);
     relogio();
@@ -79,7 +83,7 @@
       return alt() <= disp * 0.95;
     }
     function guarda() { t._cabe = { chave: chave, z: t.style.getPropertyValue("--z"), w: t.style.getPropertyValue("--w") }; }
-    var zmax = Math.min(1.75 * Math.max(1, innerHeight / 1080), larg / 760), zmin = 0.55;
+    var zmax = Math.min(2.25 * Math.max(1, innerHeight / 1080), larg / 760), zmin = 0.55;
     var fracoes = [1, 0.94, 0.88, 0.82], melhor = null;
     for (var n = 0; n < fracoes.length; n++) {
       var f = fracoes[n], z = 0;
@@ -135,10 +139,11 @@
   function avancar() {
     if (emTrans) { fimTrans(); return; }
     /* primeiro, o que ainda falta revelar nesta tela */
-    var falta = telas[atual].querySelector(".rv:not(.on)");
-    if (falta) {
-      var passo = falta.dataset.rv || "1";
-      Array.prototype.forEach.call(telas[atual].querySelectorAll(".rv:not(.on)"), function (e) { if ((e.dataset.rv || "1") === passo) e.classList.add("on"); });
+    var falta = Array.prototype.slice.call(telas[atual].querySelectorAll(".rv:not(.on)"));
+    if (falta.length) {
+      var passo = Infinity;
+      falta.forEach(function (e) { passo = Math.min(passo, +(e.dataset.rv || 1)); });
+      falta.forEach(function (e) { if (+(e.dataset.rv || 1) === passo) e.classList.add("on"); });
       return;
     }
     var k = atual + 1;
@@ -175,9 +180,9 @@
     var li = document.createElement("li"), b = document.createElement("button");
     b.type = "button"; b.tabIndex = -1;
     b.innerHTML = "<b></b><span></span>";
-    b.firstChild.textContent = j === 0 ? "Capa" : "Tela " + pad(j);
+    b.firstChild.textContent = extra(j) ? "Fontes" : (["Abertura", "Parte 1", "Parte 2", "Parte 3", "Fechamento"][+t.dataset.parte] || "");
     b.lastChild.textContent = t.getAttribute("aria-label") || "";
-    b.addEventListener("click", function () { abrirIndice(false); fimTrans(); mostrar(j, true); });
+    b.addEventListener("click", function () { abrirIndice(false); fimTrans(); mostrar(j, true); irAte(true); });
     li.appendChild(b); lista.appendChild(li); return b;
   });
   var sel = 0;
@@ -185,28 +190,53 @@
     sel = Math.max(0, Math.min(telas.length - 1, k));
     botoes.forEach(function (b, j) { b.classList.toggle("sel", j === sel); b.classList.toggle("cur", j === atual); });
   }
-  function abrirIndice(abre) { indice.hidden = !abre; if (abre) { fecharLupa(); marcar(atual); } }
+  function abrirIndice(abre) {
+    if (abre && corrida()) {   /* na página corrida, a tela atual é a que está à vista */
+      var y = innerHeight * 0.4; telas.forEach(function (t, j) { if (t.getBoundingClientRect().top <= y) atual = j; });
+    }
+    indice.hidden = !abre; if (abre) { fecharLupa(); marcar(atual); indice.scrollTop = 0; }
+  }
+  var fecha = document.createElement("button"); fecha.type = "button"; fecha.className = "a-indice-x"; fecha.textContent = "Fechar";
+  indice.insertBefore(fecha, lista); fecha.addEventListener("click", function () { abrirIndice(false); });
+  var menu = document.getElementById("a-menu");
+  if (menu) {
+    menu.addEventListener("click", function () { abrirIndice(indice.hidden); });
+    /* o botão some enquanto a página desce e volta quando ela sobe ou chega ao topo */
+    var yAnt = 0;
+    window.addEventListener("scroll", function () {
+      var y = window.pageYOffset || 0;
+      if (Math.abs(y - yAnt) < 6) return;
+      menu.classList.toggle("some", y > yAnt && y > 240); yAnt = y;
+    }, { passive: true });
+  }
   indice.addEventListener("click", function (e) { if (e.target === indice) abrirIndice(false); });
 
   /* ---------- lupa do documento (Z ou clique na imagem) ---------- */
   var lupa = document.createElement("div"); lupa.className = "a-lupa"; lupa.hidden = true; document.body.appendChild(lupa);
-  function fecharLupa() { lupa.hidden = true; lupa.innerHTML = ""; }
+  function fecharLupa() { lupa.hidden = true; lupa.classList.remove("rolar"); lupa.innerHTML = ""; }
   function abrirLupa(fig) {
-    var docs = telas[atual].querySelectorAll(".a-doc");
-    fig = fig || docs[docs.length - 1];
+    var docs = Array.prototype.slice.call(telas[atual].querySelectorAll(".a-doc"));
+    /* nas telas com mais de um documento, vale o que está à vista */
+    var vis = docs.filter(function (d) { return getComputedStyle(d).visibility !== "hidden"; });
+    fig = fig || vis[vis.length - 1] || docs[docs.length - 1];
     if (!fig) return;
     var m = fig.querySelector(".a-doc-m"), im = m && m.querySelector("img");
     if (!im) return;
     var c = m.cloneNode(true), w = +im.getAttribute("width") || im.naturalWidth, h = +im.getAttribute("height") || im.naturalHeight;
     var esc = Math.min(innerWidth * 0.94 / w, innerHeight * 0.9 / h);
+    /* no celular, a imagem inteira ficaria ilegível: abre com o dobro da largura da tela e rola com o dedo */
+    var rolar = corrida() && w * esc < Math.min(w, 700);
+    if (rolar) esc = Math.min(1, Math.max(esc, innerWidth * 2.1 / w));
     c.style.width = Math.round(w * esc) + "px";
     lupa.innerHTML = ""; lupa.appendChild(c);
-    lupa.classList.toggle("com-grifo", fig.classList.contains("on"));
+    lupa.classList.toggle("rolar", rolar);
+    lupa.classList.toggle("com-grifo", corrida() || fig.classList.contains("on"));
     lupa.hidden = false;
+    if (rolar) { lupa.scrollTop = 0; lupa.scrollLeft = 0; }
   }
   lupa.addEventListener("click", fecharLupa);
   document.addEventListener("click", function (e) {
-    var v = e.target.closest && e.target.closest(".cs-slide.ativo .a-doc-v");
+    var v = e.target.closest && e.target.closest(corrida() ? ".a-doc-v" : ".cs-slide.ativo .a-doc-v");
     if (v) abrirLupa(v.closest(".a-doc"));
   });
 
@@ -221,6 +251,8 @@
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
+    /* na página corrida, as teclas ficam com o navegador (rolar a página); Esc fecha a imagem ampliada */
+    if (corrida()) { if (!lupa.hidden && k === "Escape") fecharLupa(); return; }
     if (!indice.hidden) {      /* com o índice aberto, as teclas navegam nele */
       e.preventDefault();
       if (k === "Escape" || k === "i" || k === "I") abrirIndice(false);
@@ -243,6 +275,16 @@
     else if (k === "End") { e.preventDefault(); fimTrans(); mostrar(telas.length - 1, true); }
     else if (k === "Escape" && emTrans) fimTrans();
   });
+
+  /* tela de toque larga, sem teclado à mão: deslizar o dedo para os lados passa e volta as telas */
+  var tx = null, ty = 0;
+  document.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (tx === null || corrida() || !indice.hidden || !lupa.hidden) { tx = null; return; }
+    var t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+    if (dx < 0) avancar(); else recuar();
+  }, { passive: true });
 
   /* tela cheia */
   var btnTela = document.getElementById("btn-tela");
@@ -267,30 +309,38 @@
     if (rel.hidden) return;
     var dec = t0 === null ? 0 : (Date.now() - t0) / 1000;
     var fim = +(telas[atual].dataset.fim || 0), ini = +(telas[atual].dataset.ini || 0);
-    rel.innerHTML = "<b>" + mmss(dec) + "</b><span>esta tela: " + mmss(ini) + " a " + mmss(fim) + "</span>";
+    var tr = telas[atual].dataset.trocas;   /* telas com mais de um tempo: o instante de cada troca */
+    tr = tr ? " · troca aos " + tr.split(",").map(function (x) { return mmss(+x); }).join(" e ") : "";
+    rel.innerHTML = "<b>" + mmss(dec) + "</b><span>esta tela: " + mmss(ini) + " a " + mmss(fim) + tr + "</span>";
     rel.classList.toggle("atras", t0 !== null && dec > fim + 15);
     rel.classList.toggle("folga", t0 !== null && dec < ini - 15);
   }
   setInterval(relogio, 1000);
 
-  /* ---------- QR da própria página, na última tela ----------
+  /* ---------- QR da própria página, na capa e na última tela ----------
      Só aparece quando a aula está publicada (http ou https): o código leva ao endereço em que a página está aberta.
-     Aberta do arquivo, sem internet, a última tela fica só com as referências. */
+     Aberta do arquivo, sem internet, a capa e a última tela ficam sem o código. */
   (function () {
-    var cx = document.querySelector("[data-qr]");
-    if (!cx || typeof qrcode !== "function" || !/^https?:$/.test(location.protocol)) return;
+    var cxs = document.querySelectorAll("[data-qr]");
+    if (!cxs.length || typeof qrcode !== "function" || !/^https?:$/.test(location.protocol)) return;
     if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /\.(local|localhost|test)$/.test(location.hostname)) return;
     var url = location.origin + location.pathname.replace(/index\.html$/, "");
     try {
       var q = qrcode(0, "M"); q.addData(url); q.make();
       /* o cartão é branco: bastam dois módulos de margem em volta do código */
-      cx.querySelector(".a-qr-img").innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
-      cx.querySelector(".a-qr-url").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-      cx.hidden = false; cx.parentNode.classList.add("com-qr");
-    } catch (err) { /* sem QR, a tela fica como está */ }
+      var svg = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+      var curto = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      Array.prototype.forEach.call(cxs, function (cx) {
+        cx.querySelector(".a-qr-img").innerHTML = svg;
+        cx.querySelector(".a-qr-url").textContent = curto;
+        cx.hidden = false; cx.parentNode.classList.add("com-qr");
+      });
+    } catch (err) { /* sem QR, as telas ficam como estão */ }
   })();
 
-  function doHash() { var m = /^#tela-(\d+)$/.exec(location.hash); return m ? +m[1] : 0; }
-  window.addEventListener("hashchange", function () { var h = doHash(); if (h !== atual) mostrar(h); });
-  mostrar(doHash());
+  function doHash() { var m = /^#tela-(\d+)$/.exec(location.hash); return m ? Math.max(0, +m[1] - 1) : 0; }
+  /* na página corrida, o endereço #tela-N leva até a tela N */
+  function irAte(tambemCapa) { if (corrida() && (atual || tambemCapa) && telas[atual].scrollIntoView) telas[atual].scrollIntoView(); }
+  window.addEventListener("hashchange", function () { var h = doHash(); if (h !== atual) { mostrar(h); irAte(); } });
+  mostrar(doHash()); irAte();
 })();
