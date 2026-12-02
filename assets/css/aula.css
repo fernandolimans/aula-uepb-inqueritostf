@@ -678,6 +678,9 @@ html:not(.js) .hl { transform: none; }
 .a-cond4 .a-cd > p { grid-column: 1 / -1; }
 .a-l10-v > .cs-ponte { display: flex; flex-direction: column; justify-content: center; }
 
+/* questão-problema: o roteiro da resposta, em três passos (usa o desenho dos três movimentos da tela da sede) */
+.a-rota li > span { background: var(--s950); color: #fcd34d; }
+
 /* o que já foi lido na decisão de arquivamento, uma linha por leitura */
 .a-feito { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; border: 1px solid var(--s200); border-radius: 12px; background: #fff;
   padding: 6px 12px 7px; font-size: 13.5px; line-height: 1.35; color: var(--s700); box-shadow: var(--sombra-sm); text-wrap: pretty; }
